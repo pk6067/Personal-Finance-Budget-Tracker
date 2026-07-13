@@ -1,0 +1,206 @@
+/* --- Global Custom Properties --- */
+:root {
+    --bg-primary: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --color-income: #10b981;
+    --color-expense: #ef4444;
+    --color-accent: #6366f1;
+    --border-color: #e2e8f0;
+    --radius: 12px;
+    --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- Base Resets --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding: 2rem 1rem;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: var(--color-accent);
+}
+
+header p {
+    color: var(--text-muted);
+}
+
+/* --- Reusable Card Component --- */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Dashboard Grid Setup --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1-fraction));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-grid .card {
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.dashboard-grid h3 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-grid p {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+#total-balance { color: var(--text-main); }
+#total-income { color: var(--color-income); }
+#total-expenses { color: var(--color-expense); }
+
+/* --- Responsive Layout Split --- */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .main-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* --- Form Layout Controls --- */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--bg-primary);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid var(--color-accent);
+}
+
+.form-group small {
+    color: var(--text-muted);
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--color-accent);
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+/* --- Dynamic Ledger Component --- */
+.list {
+    list-style-type: none;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.list li {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 6px;
+}
+
+.list li.plus {
+    border-left: 5px solid var(--color-income);
+}
+
+.list li.minus {
+    border-left: 5px solid var(--color-expense);
+}
+
+.list li .details {
+    display: flex;
+    flex-direction: column;
+}
+
+.list li .category-tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.delete-btn {
+    cursor: pointer;
+    background-color: #fee2e2;
+    border: none;
+    color: var(--color-expense);
+    font-size: 0.875rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.list li:hover .delete-btn {
+    opacity: 1;
+}
