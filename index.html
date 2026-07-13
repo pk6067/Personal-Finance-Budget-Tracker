@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack // Personal Finance Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js CDN for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>FinTrack</h1>
+            <p>Smart, localized personal finance tracking</p>
+        </header>
+
+        <!-- Dashboard Summary Metrics -->
+        <section class="dashboard-grid">
+            <div class="card balance-card">
+                <h3>Total Balance</h3>
+                <p id="total-balance">$0.00</p>
+            </div>
+            <div class="card income-card">
+                <h3>Total Income</h3>
+                <p id="total-income">+$0.00</p>
+            </div>
+            <div class="card expense-card">
+                <h3>Total Expenses</h3>
+                <p id="total-expenses">-$0.00</p>
+            </div>
+        </section>
+
+        <!-- Main Workspace Split Layout -->
+        <main class="main-layout">
+            <!-- Left Column: Inputs & Visualizations -->
+            <div class="left-column">
+                <div class="card form-container">
+                    <h2>Add New Transaction</h2>
+                    <form id="transaction-form">
+                        <div class="form-group">
+                            <label for="text">Description</label>
+                            <input type="text" id="text" placeholder="e.g., Grocery, Salary, Freelance" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Amount ($)</label>
+                            <input type="number" step="0.01" id="amount" placeholder="Positive for income, negative for expense" required />
+                            <small>Tip: Use minus (-) for expenses (e.g., -50)</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="Salary">Salary / Income</option>
+                                <option value="Food">Food & Dining</option>
+                                <option value="Rent">Rent & Utilities</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Transport">Transportation</option>
+                                <option value="Other">Other / Misc</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">Add Transaction</button>
+                    </form>
+                </div>
+
+                <div class="card chart-container">
+                    <h2>Expense Breakdown</h2>
+                    <canvas id="expense-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Column: Ledger -->
+            <div class="right-column">
+                <div class="card ledger-container">
+                    <h2>Transaction History</h2>
+                    <ul id="transaction-list" class="list">
+                        <!-- Dynamically injected via JavaScript -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
